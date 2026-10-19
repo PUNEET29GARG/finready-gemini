@@ -1,73 +1,63 @@
-﻿import React from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AppShell from './components/AppShell';
+import Home from './pages/Home';
 
-function PlaceholderScreen({ title, subtitle }) {
+function PlaceholderScreen({ title, description }) {
   return (
-    <AppShell>
-      <header>
-        <h1 style={{ margin: 0, fontSize: '30px', fontWeight: 800, letterSpacing: '-0.02em' }}>
-          {title}
-        </h1>
-        <p style={{ margin: '6px 0 0', fontSize: '15px', color: '#5C5852' }}>{subtitle}</p>
-      </header>
-      <div
-        style={{
-          background: '#FFFFFF',
-          border: '1px solid #E7E4DE',
-          borderRadius: '20px',
-          padding: '24px',
-          fontSize: '15px',
-          color: '#5C5852',
-        }}
-      >
-        App shell and mock data layer are connected. We will plug in the full {title} screen next.
-      </div>
-    </AppShell>
+    <div className="bg-white border border-[#E7E4DE] rounded-2xl p-8 max-w-2xl">
+      <h1 className="text-2xl font-extrabold text-[#141414]">{title}</h1>
+      <p className="text-sm text-[#5C5852] mt-2">{description}</p>
+    </div>
   );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route
-          path="/home"
-          element={<PlaceholderScreen title="Good evening, Aarav" subtitle="Ready for today's practice?" />}
-        />
-        <Route
-          path="/interview"
-          element={
-            <PlaceholderScreen
-              title="Interview practice"
-              subtitle="Pick a topic. Riya asks the questions and gives you feedback after every answer."
-            />
-          }
-        />
-        <Route
-          path="/interview/session"
-          element={
-            <PlaceholderScreen
-              title="Mutual funds mock interview"
-              subtitle="Question 3 of 5 · you can leave any time, progress is saved"
-            />
-          }
-        />
-        <Route
-          path="/history"
-          element={
-            <PlaceholderScreen
-              title="Interview history"
-              subtitle="Full interview details are kept for 90 days, and your last 2 tries of each topic stay for comparison. Your progress summary is kept for 1 year."
-            />
-          }
-        />
-        <Route
-          path="/account"
-          element={<PlaceholderScreen title="Account" subtitle="Your profile, preferences and data." />}
-        />
-      </Routes>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home />} />
+          <Route
+            path="/interview"
+            element={
+              <PlaceholderScreen
+                title="Interview Practice"
+                description="Topic picker and voice check screen will be built in the next step."
+              />
+            }
+          />
+          <Route
+            path="/interview/session"
+            element={
+              <PlaceholderScreen
+                title="Interview Session"
+                description="Live mock interview with Riya and voice recording will be built in Step 5c."
+              />
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <PlaceholderScreen
+                title="Interview History"
+                description="90-day retention and attempt comparison history will be built in Step 5d."
+              />
+            }
+          />
+          <Route
+            path="/account"
+            element={
+              <PlaceholderScreen
+                title="Account Settings"
+                description="User profile and privacy controls will be built in Step 5e."
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/home" replace />} />
+        </Routes>
+      </AppShell>
     </BrowserRouter>
   );
 }
